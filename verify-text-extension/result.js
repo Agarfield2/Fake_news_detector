@@ -1,3 +1,4 @@
+console.log("✅ result.js chargé");
 // Attendre que le DOM soit chargé
 document.addEventListener('DOMContentLoaded', () => {
   // Récupérer les paramètres d'URL
@@ -9,19 +10,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const resultDiv = document.getElementById('result');
   
   try {
+    // let data;
+    // try {
+    //   // Essayer de parser le résultat comme JSON
+    //   data = JSON.parse(decodeURIComponent(result));
+    // } catch (e) {
+    //   // Si le parsing échoue, essayer de trouver du JSON dans le texte
+    //   const jsonMatch = result?.match(/```json\n([\s\S]*?)\n```/);
+    //   if (jsonMatch) {
+    //     data = JSON.parse(jsonMatch[1]);
+    //   } else {
+    //     throw new Error("Format de résultat invalide");
+    //   }
+    // }
     let data;
+
     try {
-      // Essayer de parser le résultat comme JSON
       data = JSON.parse(decodeURIComponent(result));
     } catch (e) {
-      // Si le parsing échoue, essayer de trouver du JSON dans le texte
-      const jsonMatch = result?.match(/```json\n([\s\S]*?)\n```/);
-      if (jsonMatch) {
-        data = JSON.parse(jsonMatch[1]);
-      } else {
-        throw new Error("Format de résultat invalide");
-      }
+      console.error("Erreur JSON :", e);
+      return;
     }
+
+    const verdict = (data.verdict || "").toUpperCase().trim();
+
+    const verdictClass =
+      verdict === "VRAI" ? "verdict-true" :
+      verdict === "FAUX" ? "verdict-false" :
+      verdict === "TROMPEUR" ? "verdict-warning" :
+      verdict === "INDÉTERMINÉ" ? "verdict-warning" :
+      "verdict-warning";
+
+    const verdictIcon =
+      verdict === "VRAI" ? "fa-check-circle" :
+      verdict === "FAUX" ? "fa-times-circle" :
+      verdict === "TROMPEUR" ? "fa-exclamation-circle" :
+      "fa-question-circle";
+
 
     // Créer le contenu HTML
     let html = `
@@ -43,11 +68,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <h3 class="card-title">
             <i class="fas fa-gavel"></i> Notre verdict
           </h3>
-          <div class="verdict-badge ${isTrue ? 'verdict-true' : 'verdict-false'}">
-            <i class="fas ${isTrue ? 'fa-check-circle' : 'fa-times-circle'}"></i>
-            ${isTrue ? 'VRAI' : 'FAUX'}
+          <div class="verdict-badge ${verdictClass}">
+            <i class="fas ${verdictIcon}"></i>
+            ${verdict || "INDÉTERMINÉ"}
           </div>
-          ${data.verdict && data.verdict !== "NON DÉTERMINÉ" ? `
+          ${data.justification ? `
             <div class="card mt-4" style="background-color: ${isTrue ? '#f0fdf4' : '#fef2f2'};">
               <p>${data.justification || "Aucune justification fournie"}</p>
             </div>

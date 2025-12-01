@@ -4,12 +4,13 @@
   "version": "1.0",
   "description": "Extension pour vérifier les faits en ligne",
   "permissions": [
-    "contextMenus", 
-    "activeTab", 
+    "contextMenus",
+    "activeTab",
     "storage",
     "clipboardWrite",
-    "http://localhost:5000/*",
-    "notifications"
+    "notifications",
+    "tabs",
+    "http://localhost:5000/*"
   ],
   "background": {
     "scripts": ["background.js"],
