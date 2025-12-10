@@ -12,24 +12,24 @@
     "tabs",
     "http://localhost:5000/*"
   ],
+
   "background": {
     "scripts": ["background.js"],
     "persistent": false
   },
+
   "web_accessible_resources": [
     "result.html",
     "result.js"
   ],
-  "browser_action": {
-    "default_icon": {
-      "16": "icon16.png",
-      "48": "icon48.png",
-      "128": "icon128.png"
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "factcheck-extension@example.com",
+
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
-  },
-  "icons": {
-    "16": "icon16.png",
-    "48": "icon48.png",
-    "128": "icon128.png"
   }
 }
