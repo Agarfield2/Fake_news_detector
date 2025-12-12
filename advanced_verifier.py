@@ -8,6 +8,7 @@ import io
 import locale
 import json
 from dotenv import load_dotenv
+from optimize_query import optimize_query
 
 
 def log(*args, **kwargs):
@@ -34,13 +35,6 @@ except Exception:
 
 # --- MODULES DU SYSTÈME ---
 
-def generate_search_query(claim: str) -> str:
-    """
-    Transforme une affirmation en une requête de recherche neutre.
-    """
-    stopwords = ["le", "la", "les", "un", "une", "des", "prouve", "que", "qui", "a", "été"]
-    query_words = [word for word in claim.lower().split() if word not in stopwords]
-    return " ".join(query_words)
 
 def search_web_for_evidence(query: str, site_filter: str = "") -> list:
     """
@@ -131,6 +125,28 @@ def call_mistral_api(prompt: str, model: str = "open-mixtral-8x7b") -> str:
         return response.json()['choices'][0]['message']['content']
     except requests.exceptions.RequestException as e:
         return f"Erreur lors de l'appel à l'API Mistral : {e}"
+
+def call_ollama_api(prompt: str, model: str = "gpt-oss:20b") -> str:
+    """
+    Fonction pour appeler l'API Ollama en local.
+    """
+    url = "http://localhost:11434/api/generate"
+    headers = {
+        'Content-Type': 'application/json'
+    }
+    data = {
+        "model": model,
+        "prompt": prompt,
+        "stream": False
+    }
+    
+    try:
+        response = requests.post(url, headers=headers, json=data)
+        response.raise_for_status()
+        return response.json()['response']
+    except requests.exceptions.RequestException as e:
+        return f"Erreur lors de l'appel à l'API Ollama : {e}"
+
 
 def read_and_summarize_url(url: str, claim: str) -> str:
     """
@@ -227,7 +243,8 @@ def verify_claim_with_web_search(claim: str):
         log(f"🧐 Avis initial du modèle local : {pred['label']} ({pred['score']:.2%})")
 
     # 2) Recherche web ---------------------------------------------
-    query = generate_search_query(claim)
+    optimized = optimize_query(claim)
+    query = optimized["keywords_query"]
     search_results = search_web_for_evidence(query)
 
     if not search_results:
