@@ -1,5 +1,5 @@
 # Fake News Detector
-Système complet de détection de fausses nouvelles incluant une API REST, une extension navigateur et un moteur IA de vérification automatique.
+Système complet de détection de fausses nouvelles incluant une API REST, une extension navigateur et un modele NLP d'IA de vérification automatique.
 
 ## 🚀 Fonctionnalités principales
 
@@ -9,19 +9,17 @@ Système complet de détection de fausses nouvelles incluant une API REST, une e
 - Scores de confiance + preuves trouvées
 - Interface moderne et rapide
 
-### 🔌 API REST (FastAPI)
-- Endpoint `/api/verify` pour vérifier un texte
+### 🔌 API REST (Flask)
+- Endpoint `/verify` pour vérifier un texte
 - Réponses JSON complètes
-- Authentification par clé API
-- Documentation Swagger intégrée (`/docs`)
 - Support français
 
 ### 🧠 IA et Vérification Automatique
 - Modèle RoBERTa finetuné pour la détection de rumeurs
 - Optimisation NLP des requêtes de recherche
 - Recherche Web via Serper.dev
-- Mode local possible : Ollama / mais api mistral privilégier
-- Extraction automatique d’évidences
+- Mode local possible avec Ollama/Mistral (code présent mais nécessite configuration, par defaut utilise l'API de Mistral)
+- Extraction automatique d'évidences depuis les sources
 
 ---
 
@@ -34,7 +32,6 @@ Système complet de détection de fausses nouvelles incluant une API REST, une e
 - Ollama (optionnel)
 
 ### Extension
-- Node.js 16+
 - Mozilla Firefox
 
 ---
@@ -45,15 +42,9 @@ Système complet de détection de fausses nouvelles incluant une API REST, une e
 
 Cloner le dépôt :
 ```bash
-git clone [URL_DU_REPO]
+git clone https://github.com/Agarfield2/Fake_news_detector
 cd Fake_news_detector
 ```
-
-Créer le fichier de configuration :
-```bash
-cp .env.example .env
-```
-(Modifiez `.env` pour mettre vos clés API)
 
 Créer l’environnement virtuel :
 ```bash
@@ -102,33 +93,89 @@ Installation dans Chrome :
 4. Sélectionner le dossier `dist/`
 
 ---
+### 🔑 3. Configuration des clés API
+
+Certaines fonctionnalités du projet (recherche web, analyse IA avancée…) nécessitent des clés API.  
+Il existe deux façons de les configurer : **via PowerShell** ou **via un fichier `.env`**.
+
+---
+
+#### 1. Option PowerShell (Windows)
+
+Dans PowerShell, définis les variables d’environnement avant de lancer l’application :
+
+```powershell
+$env:SERPER_API_KEY = "votre_cle_serper_ici"
+$env:MISTRAL_API_KEY = "votre_cle_mistral_ici"  # optionnel
+```
+
+Puis lance ton script Python ou le serveur :
+
+```powershell
+python api_server.py
+```
+
+Tu peux vérifier que les clés sont bien visibles :
+
+```powershell
+python -c "import os; print('SERPER_API_KEY =', os.getenv('SERPER_API_KEY'))"
+python -c "import os; print('MISTRAL_API_KEY =', os.getenv('MISTRAL_API_KEY'))"
+```
+
+---
+
+#### 2. Option fichier `.env`
+
+1. Crée un fichier `.env` à la racine du projet.
+2. Ajoute tes clés :
+
+```env
+SERPER_API_KEY="votre_cle_serper_ici"
+MISTRAL_API_KEY="votre_cle_mistral_ici"
+```
+
+---
+
+#### ✅ Vérification
+
+Si les clés s’affichent correctement, la configuration est terminée et ton application pourra accéder aux API Serper.dev et Mistral.
+
+
+---
 
 ## 🖥 Utilisation
 
 ### 📡 API — Vérifier un texte
-Endpoint : `POST /api/verify`
+Endpoint : `POST /verify`
 
 Exemple de requête :
 ```json
 {
-  "text": "Votre texte à vérifier",
-  "language": "fr"
+  "text": "Votre texte à vérifier"
 }
 ```
 
 Exemple de réponse :
 ```json
 {
-  "claim": "...",
-  "verdict": "likely_true | uncertain | false",
-  "confidence": 0.87,
-  "evidence": []
+  "claim": "Le texte à vérifier...",
+  "initial_prediction": {
+    "label": "non-rumour | unclear | rumour",
+    "score": 0.95
+  },
+  "verdict": "VRAI | FAUX | INDÉTERMINÉ",
+  "justification": "Explication détaillée du verdict...",
+  "sources": [
+    {
+      "title": "Titre de la source",
+      "url": "[https://exemple.com](https://exemple.com)"
+    }
+  ]
 }
 ```
 
 ### Extension
 - Sélectionner du texte → clic droit → « Vérifier cette information »
-- Ou cliquer sur l’icône de l’extension
 
 ---
 
@@ -154,9 +201,7 @@ Fake_news_detector/
 ---
 
 ## 🔒 Sécurité
-- API protégée par clé API
 - Données non stockées
-- HTTPS recommandé
 - L’extension ne collecte aucune donnée
 
 ---
@@ -184,3 +229,13 @@ Fake_news_detector/verify-text-extension/factcheck-extension@example.com.xpi
 
 
 L’extension sera immédiatement disponible dans votre barre d’outils.
+
+## 👥 Crédits
+### Développeurs
+- Armand BEHAREL
+- Laure WARLOP
+### Remerciements
+- Toutes les bibliothèques listées dans [requirements.txt]
+- Modèle RoBERTa pour la détection de fausses informations
+- Mozilla Firefox pour la plateforme d'extensions
+- Florentin Thullier (UQAC) pour l'encadrement du projet
