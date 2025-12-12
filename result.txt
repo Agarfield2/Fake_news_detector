@@ -1,1 +1,14 @@
-Sur des données type entrainement :--- Statistiques ---Accuracy : 0.93              precision    recall  f1-score   support  Non-Rumeur       0.95      0.93      0.94       249      Rumeur       0.89      0.93      0.91       151    accuracy                           0.93       400   macro avg       0.92      0.93      0.93       400weighted avg       0.93      0.93      0.93       400
+Sur des donnÃ©es type entrainement :
+--- Statistiques ---
+Accuracy : 0.93
+
+              precision    recall  f1-score   support
+
+  Non-Rumeur       0.95      0.93      0.94       249
+      Rumeur       0.89      0.93      0.91       151
+
+    accuracy                           0.93       400
+   macro avg       0.92      0.93      0.93       400
+weighted avg       0.93      0.93      0.93       400
+
+

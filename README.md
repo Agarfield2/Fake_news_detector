@@ -238,4 +238,5 @@ L’extension sera immédiatement disponible dans votre barre d’outils.
 - Toutes les bibliothèques listées dans [requirements.txt]
 - Modèle RoBERTa pour la détection de fausses informations
 - Mozilla Firefox pour la plateforme d'extensions
+- Projet [PHEME_veracity](https://figshare.com/articles/dataset/PHEME_dataset_for_Rumour_Detection_and_Veracity_Classification/6392078) pour le jeu de données d'entraînement
 - Florentin Thullier (UQAC) pour l'encadrement du projet
