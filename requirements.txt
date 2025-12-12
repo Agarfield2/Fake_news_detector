@@ -1,21 +1,17 @@
-fastapi
-uvicorn[standard]
-transformers>=4.30
-datasets
-sentence-transformers
-faiss-cpu
-torch>=1.12
-torchvision
-torchmetrics
+﻿# Core dependencies
+flask
+flask-cors
+requests
+beautifulsoup4
+python-dotenv
+
+# Data processing
 pandas
 numpy
-scikit-learn
-networkx
-python-dotenv
-tqdm
-joblib
-lime
-shap
-python-multipart
-sentencepiece
-torch-geometric
+
+# NLP & Machine Learning
+torch
+transformers
+evaluate
+datasets
+sentence-transformers
