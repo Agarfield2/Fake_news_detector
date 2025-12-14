@@ -105,7 +105,7 @@ MISTRAL_API_KEY="votre_cle_mistral_ici"
 
 #### Vérification
 
-Si les clés s’affichent correctement, la configuration est terminée et  l'application pourra accéder aux API Serper.dev et Mistral.
+Si les clés s’affichent correctement, la configuration est terminée et l'application pourra accéder aux API Serper.dev et Mistral.
 
 ## Utilisation
 
