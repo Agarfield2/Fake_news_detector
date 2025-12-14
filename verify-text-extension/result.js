@@ -143,30 +143,65 @@ document.addEventListener('DOMContentLoaded', () => {
         <h3 class="card-title">
           <i class="fas fa-share-alt"></i> Partager ce résultat
         </h3>
-        <p class="text-muted mb-4">Aidez à lutter contre la désinformation en partageant ce résultat :</p>
-        <div class="flex gap-4">
-          <button class="btn btn-outline">
-            <i class="fab fa-twitter"></i> Twitter
-          </button>
-          <button class="btn btn-outline">
-            <i class="fab fa-facebook"></i> Facebook
-          </button>
-          <button class="btn btn-outline" onclick="navigator.clipboard.writeText(window.location.href)">
-            <i class="fas fa-link"></i> Copier le lien
+        <p class="text-muted mb-4">Copiez ces informations pour les partager :</p>
+        <div class="bg-gray-100 p-4 rounded mb-4">
+          <div id="shareable-content" class="hidden">
+            <strong>Affirmation :</strong> ${data.claim || 'Texte non disponible'}<br><br>
+            <strong>Notre verdict :</strong> ${data.verdict || 'Texte non disponible'}<br><br>
+            <strong>Justification :</strong> ${data.justification || 'Texte non disponible'}
+          </div>
+          <button id="copy-results" class="btn btn-primary w-full">
+            <i class="far fa-copy mr-2"></i> Copier les résultats
           </button>
         </div>
       </div>
+      <style>
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0.5rem 1rem;
+          border-radius: 0.375rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s;
+        }
+        .btn-primary {
+          background-color: #3b82f6;
+          color: white;
+          border: 1px solid #3b82f6;
+        }
+        .btn-primary:hover {
+          background-color: #2563eb;
+          border-color: #2563eb;
+        }
+      </style>
     `;
-
-    // Ajouter le pied de page
-    html += `
-      <div class="mt-8 pt-4 border-t border-gray-200 text-center text-sm text-gray-500">
-        <p>Ce résultat a été généré automatiquement. Pour toute question, contactez-nous à contact@factcheckpro.fr</p>
-        <p class="mt-2">© ${new Date().getFullYear()} FactCheck Pro - Tous droits réservés</p>
-      </div>
-    `;
-
     resultDiv.innerHTML = html;
+    // Ajouter le gestionnaire d'événements après l'insertion du HTML
+    const copyButton = document.getElementById('copy-results');
+    if (copyButton) {
+      copyButton.addEventListener('click', function() {
+        const content = document.getElementById('shareable-content').innerText;
+        navigator.clipboard.writeText(content).then(() => {
+          const btn = document.getElementById('copy-results');
+          const originalText = btn.innerHTML;
+          btn.innerHTML = '<i class="fas fa-check mr-2"></i> Copié !';
+          btn.classList.add('bg-green-500', 'border-green-500');
+          btn.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+              
+          setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.classList.remove('bg-green-500', 'border-green-500');
+            btn.classList.add('bg-blue-500', 'hover:bg-blue-600');
+          }, 2000);
+        }).catch(err => {
+          console.error('Erreur lors de la copie :', err);
+          alert('Impossible de copier le texte. Veuillez réessayer.');
+        });
+      });
+    }
+
 
   } catch (e) {
     console.error("Erreur lors de l'affichage du résultat :", e);
