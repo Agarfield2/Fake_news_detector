@@ -59,13 +59,13 @@ def process_all_threads(root_dir, output_csv):
     """Parcourt récursivement tous les dossiers et extrait les données des tweets."""
     all_tweets = []
     
-    # Parcourir les dossiers d'événements
+    # on parcours les dossiers d'événements
     for event_dir in os.listdir(root_dir):
         event_path = os.path.join(root_dir, event_dir)
         if not os.path.isdir(event_path):
             continue
             
-        # Parcourir les dossiers de rumeurs et non-rumeurs
+        # on parcours les dossiers de rumeurs et non-rumeurs
         for rumour_type in ['rumours', 'non-rumours']:
             rumour_path = os.path.join(event_path, rumour_type)
             if not os.path.exists(rumour_path):
@@ -78,7 +78,7 @@ def process_all_threads(root_dir, output_csv):
                     print(f"Traitement du thread: {thread_path}")
                     all_tweets.extend(process_thread(thread_path))
     
-    # Écrire les résultats dans un fichier CSV
+    # on écrit les résultats dans un fichier CSV
     if all_tweets:
         keys = all_tweets[0].keys()
         with open(output_csv, 'w', newline='', encoding='utf-8') as f:
