@@ -181,7 +181,7 @@ L’extension est déjà packagée et approuvée par Firefox.
 3. Cliquer sur l’icône ⚙️ → « Installer un module complémentaire depuis un fichier… »
 4. Sélectionner le fichier suivant :
 ```
-Fake_news_detector/verify-text-extension/factcheck-extension@example.com.xpi
+Fake_news_detector/verify-text-extension/dfe588adb5354dc1bf7e-1.1.xpi
 ```
 5. Valider l’installation
 
