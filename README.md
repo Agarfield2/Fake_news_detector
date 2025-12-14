@@ -91,8 +91,6 @@ python -c "import os; print('SERPER_API_KEY =', os.getenv('SERPER_API_KEY'))"
 python -c "import os; print('MISTRAL_API_KEY =', os.getenv('MISTRAL_API_KEY'))"
 ```
 
----
-
 #### 2. Option fichier `.env`
 
 1. Crée un fichier `.env` à la racine du projet.

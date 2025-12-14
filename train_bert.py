@@ -4,26 +4,25 @@ import evaluate
 from transformers import RobertaTokenizerFast, RobertaForSequenceClassification, TrainingArguments, Trainer
 import numpy as np
 
-# Charger le CSV
+# on charge le fichier CSV
 df = pd.read_csv("pheme_tweets_features.csv")
 
-# --- Pour le développement : utiliser un échantillon des données ---
-# Mettre à 1.0 pour utiliser l'ensemble des données pour l'entraînement final
+# Pour le développement, on utilise un échantillon des données 
+# on met à 1.0 pour utiliser l'ensemble des données pour l'entraînement final
 FRACTION_TO_USE = 1.0
 if FRACTION_TO_USE < 1.0:
     print(f"Utilisation de {FRACTION_TO_USE*100}% des données pour l'entraînement.")
     df = df.sample(frac=FRACTION_TO_USE, random_state=42)
-# ----------------------------------------------------------------
 
 # Map labels en entiers
 label_mapping = {"nonrumour": 0, "rumour": 1, "unknown": 2}
 df["labels"] = df["is_rumour"].map(label_mapping)
 
-# Supprimer les lignes où le mappage a échoué (NaN)
+# on supprime les lignes où le mappage a échoué (NaN)
 df.dropna(subset=["labels"], inplace=True)
 df["labels"] = df["labels"].astype(int)
 
-# Créer le dataset HF
+# on créé le dataset HF
 dataset = Dataset.from_pandas(df[["clean_text", "labels"]].rename(columns={"clean_text": "text"}))
 
 tokenizer = RobertaTokenizerFast.from_pretrained("roberta-base")
@@ -35,12 +34,12 @@ def tokenize(batch):
 dataset = dataset.map(tokenize, batched=True)
 dataset = dataset.remove_columns(["text"])
 
-# Split train/test
+# on split train/test
 train_test = dataset.train_test_split(test_size=0.2, seed=42)
 train_ds = train_test["train"]
 test_ds = train_test["test"]
 
-# Charger le modèle
+# on charge le modèle
 model = RobertaForSequenceClassification.from_pretrained("roberta-base", num_labels=3)
 
 # Fonction pour calculer les métriques
