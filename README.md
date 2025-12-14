@@ -1,29 +1,27 @@
 # Fake News Detector
 Système complet de détection de fausses nouvelles incluant une API REST, une extension navigateur et un modele NLP d'IA de vérification automatique.
 
-## 🚀 Fonctionnalités principales
+## Fonctionnalités principales
 
-### 🌐 Extension Navigateur (Mozilla Firefox)
+### Extension Navigateur (Mozilla Firefox)
 - Vérification en un clic de n’importe quel texte sur une page
 - Menu contextuel : clic droit → « Vérifier cette information »
 - Scores de confiance + preuves trouvées
 - Interface moderne et rapide
 
-### 🔌 API REST (Flask)
+### API REST (Flask)
 - Endpoint `/verify` pour vérifier un texte
 - Réponses JSON complètes
 - Support français
 
-### 🧠 IA et Vérification Automatique
+### IA et Vérification Automatique
 - Modèle RoBERTa finetuné pour la détection de rumeurs
 - Optimisation NLP des requêtes de recherche
 - Recherche Web via Serper.dev
 - Mode local possible avec Ollama/Mistral (code présent mais nécessite configuration, par defaut utilise l'API de Mistral)
 - Extraction automatique d'évidences depuis les sources
 
----
-
-## 📦 Prérequis
+## Prérequis
 
 ### Backend
 - Python 3.9+
@@ -34,9 +32,7 @@ Système complet de détection de fausses nouvelles incluant une API REST, une e
 ### Extension
 - Mozilla Firefox
 
----
-
-## 🛠 Installation
+## Installation
 
 ### 1. Backend (API)
 
@@ -67,38 +63,11 @@ python api_server.py
 L’API sera disponible sur : `http://localhost:8000`
 Documentation Swagger : `http://localhost:8000/docs`
 
----
 
-### 2. Installation de l’Extension Navigateur
-
-```bash
-cd extension
-npm install
-```
-
-Build production :
-```bash
-npm run build
-```
-
-Mode développement :
-```bash
-npm run dev
-```
-
-Installation dans Chrome :
-1. Ouvrir `chrome://extensions/`
-2. Activer « Mode développeur »
-3. Cliquer « Charger l’extension non empaquetée »
-4. Sélectionner le dossier `dist/`
-
----
-### 🔑 3. Configuration des clés API
+### 2. Configuration des clés API
 
 Certaines fonctionnalités du projet (recherche web, analyse IA avancée…) nécessitent des clés API.  
 Il existe deux façons de les configurer : **via PowerShell** ou **via un fichier `.env`**.
-
----
 
 #### 1. Option PowerShell (Windows)
 
@@ -115,7 +84,7 @@ Puis lance ton script Python ou le serveur :
 python api_server.py
 ```
 
-Tu peux vérifier que les clés sont bien visibles :
+On peut vérifier que les clés sont bien visibles :
 
 ```powershell
 python -c "import os; print('SERPER_API_KEY =', os.getenv('SERPER_API_KEY'))"
@@ -134,18 +103,13 @@ SERPER_API_KEY="votre_cle_serper_ici"
 MISTRAL_API_KEY="votre_cle_mistral_ici"
 ```
 
----
+#### Vérification
 
-#### ✅ Vérification
+Si les clés s’affichent correctement, la configuration est terminée et  l'application pourra accéder aux API Serper.dev et Mistral.
 
-Si les clés s’affichent correctement, la configuration est terminée et ton application pourra accéder aux API Serper.dev et Mistral.
+## Utilisation
 
-
----
-
-## 🖥 Utilisation
-
-### 📡 API — Vérifier un texte
+### API — Vérifier un texte
 Endpoint : `POST /verify`
 
 Exemple de requête :
@@ -177,9 +141,7 @@ Exemple de réponse :
 ### Extension
 - Sélectionner du texte → clic droit → « Vérifier cette information »
 
----
-
-## 🏗 Architecture du Projet
+## Architecture du Projet
 ```
 Fake_news_detector/
 ├── verify_web.py
@@ -198,15 +160,11 @@ Fake_news_detector/
 
 ```
 
----
-
-## 🔒 Sécurité
+## Sécurité
 - Données non stockées
 - L’extension ne collecte aucune donnée
 
----
-
-## 🚀 Déploiement
+## Déploiement
 
 ### API :
 ```bash
@@ -227,10 +185,9 @@ Fake_news_detector/verify-text-extension/factcheck-extension@example.com.xpi
 ```
 5. Valider l’installation
 
-
 L’extension sera immédiatement disponible dans votre barre d’outils.
 
-## 👥 Crédits
+## Crédits
 ### Développeurs
 - Armand BEHAREL
 - Laure WARLOP
