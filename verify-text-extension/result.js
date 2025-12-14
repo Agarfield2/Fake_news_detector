@@ -1,7 +1,7 @@
-console.log("✅ result.js chargé");
-// Attendre que le DOM soit chargé
+console.log("result.js chargé");
+// on attend que le DOM soit chargé
 document.addEventListener('DOMContentLoaded', () => {
-  // Récupérer les paramètres d'URL
+  // on récupère les paramètres d'URL
   const params = new URLSearchParams(window.location.hash.substring(1));
   const result = params.get('result');
   const isTrue = params.get('isTrue') === 'true';
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "fa-question-circle";
 
 
-    // Créer le contenu HTML
+    // on créer le contenu HTML
     let html = `
       <div class="card verdict-card ${isTrue ? '' : 'false'}">
         <div class="card-header">
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           ` : ''}
         </div>`;
-    // Ajouter cette section après l'affichage de l'affirmation
+    // on ajoute cette section après l'affichage de l'affirmation
     if (data.initial_prediction) {
     const labelText = data.initial_prediction.label === 'LABEL_0' ? 'Non-rumeur' : 
                     data.initial_prediction.label === 'LABEL_1' ? 'Rumeur' : 
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
     `;
     }
-    // Ajouter les sources si elles existent
+    // on ajoute les sources si elles existent
     if (data.sources && data.sources.length > 0) {
       html += `
         <div>
@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
       html += `</div></div>`;
     }
 
-    // Ajouter la section de partage
+    // on ajoute la section de partage
     html += `
       <div class="mt-8">
         <h3 class="card-title">
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </style>
     `;
     resultDiv.innerHTML = html;
-    // Ajouter le gestionnaire d'événements après l'insertion du HTML
+    // on ajoute le gestionnaire d'événements après l'insertion du HTML
     const copyButton = document.getElementById('copy-results');
     if (copyButton) {
       copyButton.addEventListener('click', function() {
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   }
   
-  // Gérer le bouton de fermeture
+  // on gère le bouton de fermeture
   document.getElementById('closeButton').addEventListener('click', () => {
     window.close();
   });
