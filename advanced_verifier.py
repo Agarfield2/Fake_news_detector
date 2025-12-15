@@ -178,7 +178,7 @@ def judge_claim_with_evidence(claim: str, evidence_summary: str) -> dict:
     """
     log("\n⚖️ [IA] Demande du verdict final à Mistral...")
 
-    prompt = f"""Tu es un fact-checker expert. Évalue la véracité de l'affirmation suivante en te basant uniquement sur la synthèse des preuves fournies. Ton verdict DOIT être l'un des suivants : VRAI, FAUX, TROMPEUR, INDÉTERMINÉ.
+    prompt = f"""Tu es un fact-checker expert. Évalue la véracité de l'affirmation suivante en te basant uniquement sur la synthèse des preuves fournies. Ton verdict DOIT être l'un des suivants : VRAI, FAUX, INDÉTERMINÉ.
 
 Affirmation : "{claim}"
 
