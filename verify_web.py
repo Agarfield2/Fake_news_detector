@@ -88,28 +88,28 @@ def judge_claim_with_evidence(claim: str, evidence_summary: str) -> dict:
         
     return {"verdict": verdict, "justification": justification}
 
-# --- ORCHESTRATION DU PROCESSUS DE VÉRIFICATION ---
+# ORCHESTRATION DU PROCESSUS DE VÉRIFICATION 
 def verify_claim_with_web_search(claim: str):
     """
     Orchestre le processus complet de vérification d'une affirmation.
     """
     print(f"\n\n🚀 Démarrage de la vérification pour : \"{claim}\"")
     
-    # 1. (Optionnel) Obtenir un premier avis avec notre modèle local
+    # on obtient un premier avis avec notre modèle local
     if local_classifier:
         initial_prediction = local_classifier(claim)[0]
         print(f"🧐 Avis initial du modèle local : {initial_prediction['label']} (Confiance: {initial_prediction['score']:.2%})")
 
-    # 2. Générer la requête de recherche
+    # on génère la requête de recherche
     query = generate_search_query(claim)
     
-    # 3. Effectuer la recherche web
+    # on effectue la recherche web
     search_results = search_web_for_evidence(query)
     if not search_results:
         print("❌ Aucune preuve trouvée sur le web. Impossible de vérifier.")
         return
 
-    # 4. Lire et synthétiser les sources
+    # on lit et synthétiser les sources
     evidence_summaries = []
     for result in search_results:
         summary = read_and_summarize_url(result['url'])
@@ -118,17 +118,15 @@ def verify_claim_with_web_search(claim: str):
     full_summary = "\n".join(evidence_summaries)
     print("\n📚 [IA] Synthèse des preuves collectées :\n" + full_summary)
     
-    # 5. Juger l'affirmation avec les preuves
+    # on juge l'affirmation avec les preuves
     final_verdict = judge_claim_with_evidence(claim, full_summary)
     
-    # 6. Afficher le résultat final
-    print("\n--- ✅ VERDICT FINAL ---")
+    # on affiche le résultat final
+    print("\nVERDICT FINAL")
     print(f"Affirmation : \"{claim}\"")
     print(f"Verdict : **{final_verdict['verdict']}**")
     print(f"Justification : {final_verdict['justification']}")
-    print("----------------------")
 
-# --- EXÉCUTION ---
 if __name__ == "__main__":
     test_claim = "Une étude scientifique a prouvé que le chocolat guérit la grippe."
     verify_claim_with_web_search(test_claim)

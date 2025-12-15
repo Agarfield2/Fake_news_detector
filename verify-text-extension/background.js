@@ -1,7 +1,7 @@
-console.log("🔥 BACKGROUND DÉMARRÉ");
+console.log("BACKGROUND DÉMARRÉ");
 
 browser.runtime.onInstalled.addListener(() => {
-  console.log("✅ EXTENSION INSTALLÉE");
+  console.log("EXTENSION INSTALLÉE");
 
   browser.contextMenus.create({
     id: "verify-text",
@@ -9,15 +9,15 @@ browser.runtime.onInstalled.addListener(() => {
     contexts: ["selection"]
   });
 
-  console.log("✅ MENU CRÉÉ");
+  console.log("MENU CRÉÉ");
 });
 
 browser.contextMenus.onClicked.addListener(async (info, tab) => {
-  console.log("✅ MENU CLIQUÉ", info);
+  console.log("MENU CLIQUÉ", info);
 
   if (info.menuItemId === "verify-text" && info.selectionText) {
     try {
-      console.log("📤 ENVOI À FLASK :", info.selectionText);
+      console.log("ENVOI À FLASK :", info.selectionText);
 
       const response = await fetch("http://localhost:5000/verify", {
         method: "POST",
@@ -25,14 +25,14 @@ browser.contextMenus.onClicked.addListener(async (info, tab) => {
         body: JSON.stringify({ text: info.selectionText.trim() })
       });
 
-      console.log("📡 STATUT RÉPONSE :", response.status);
+      console.log("STATUT RÉPONSE :", response.status);
 
       if (!response.ok) {
         throw new Error(`Erreur HTTP: ${response.status}`);
       }
 
       const data = await response.json();
-      console.log("📥 DONNÉES REÇUES :", data);
+      console.log("DONNÉES REÇUES :", data);
 
       if (!data.verdict) {
         throw new Error("Réponse invalide du serveur");
@@ -54,12 +54,12 @@ browser.contextMenus.onClicked.addListener(async (info, tab) => {
         browser.runtime.getURL("result.html") +
         `#result=${encodeURIComponent(JSON.stringify(resultData))}&isTrue=${isTrue}`;
 
-      console.log("🧭 OUVERTURE ONGLET :", resultUrl);
+      console.log("OUVERTURE ONGLET :", resultUrl);
 
       await browser.tabs.create({ url: resultUrl });
 
     } catch (error) {
-      console.error("❌ ERREUR :", error);
+      console.error("ERREUR :", error);
 
       browser.notifications.create({
         type: "basic",

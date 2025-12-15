@@ -16,7 +16,7 @@ def log(*args, **kwargs):
     print(*args, file=sys.stderr, **kwargs)
 
 
-# Forcer l'encodage UTF-8 pour la sortie standard
+# on force l'encodage UTF-8 pour la sortie standard
 if sys.stdout.encoding != 'utf-8':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 if sys.stderr.encoding != 'utf-8':
@@ -33,20 +33,19 @@ except Exception:
     local_classifier = None
     log("Avertissement : Le modèle local n'a pas été trouvé.")
 
-# --- MODULES DU SYSTÈME ---
-
+# fonctions pour le mdoule du système
 
 def search_web_for_evidence(query: str, site_filter: str = "") -> list:
     """
-    Effectue une VRAIE recherche web en utilisant l'API de Serper.dev (alternative à Google).
+    Effectue une VRAIE recherche web en utilisant l'API de Serper.dev.
     Retourne une liste de dictionnaires contenant le titre, le lien et le snippet.
     """
-    log(f'\n🔎 [WEB] Recherche de preuves pour : "{query}"')
+    log(f'\n [WEB] Recherche de preuves pour : "{query}"')
     
     # Debug: Check if API key is set
     if not SERPER_API_KEY or SERPER_API_KEY == "YOUR_API_KEY_HERE":
-        log("❌ ERREUR : Aucune clé API Serper.dev n'a été fournie.")
-        log("   Veuillez configurer votre clé API avec l'argument --serper-api-key")
+        log(" ERREUR : Aucune clé API Serper.dev n'a été fournie.")
+        log(" Veuillez configurer votre clé API avec l'argument --serper-api-key")
         return []
     
     url = "https://google.serper.dev/search"
@@ -63,17 +62,17 @@ def search_web_for_evidence(query: str, site_filter: str = "") -> list:
     }
 
     try:
-        log(f"   Envoi de la requête à l'API Serper.dev...")
+        log(f" Envoi de la requête à l'API Serper.dev...")
         response = requests.post(url, json=payload, headers=headers, timeout=10)
         
         # Debug: Print the status code and response for troubleshooting
-        log(f"   Statut de la réponse : {response.status_code}")
+        log(f" Statut de la réponse : {response.status_code}")
         
         if response.status_code == 403:
-            log("❌ ERREUR 403 - Accès refusé. Vérifiez que :")
-            log("   1. Votre clé API Serper.dev est correcte")
-            log("   2. Votre compte est actif et dispose de crédits")
-            log(f"   3. La clé utilisée commence par : {SERPER_API_KEY[:8]}...")
+            log(" ERREUR 403 - Accès refusé. Vérifiez que :")
+            log(" 1. Votre clé API Serper.dev est correcte")
+            log(" 2. Votre compte est actif et dispose de crédits")
+            log(f" 3. La clé utilisée commence par : {SERPER_API_KEY[:8]}...")
             return []
             
         response.raise_for_status()  # Lève une exception pour les autres erreurs HTTP
@@ -81,9 +80,9 @@ def search_web_for_evidence(query: str, site_filter: str = "") -> list:
         results = response.json().get("organic", [])
         log(f"   {len(results)} résultats trouvés")
         
-        # Formater les résultats pour ne garder que l'essentiel
+        # on formate les résultats pour ne garder que l'essentiel
         formatted_results = []
-        for i, r in enumerate(results[:5], 1):  # Limiter à 5 résultats
+        for i, r in enumerate(results[:5], 1):  # on limite à 5 résultats
             formatted_results.append({
                 "title": r.get("title", "Sans titre"),
                 "url": r.get("link", ""),
@@ -94,12 +93,12 @@ def search_web_for_evidence(query: str, site_filter: str = "") -> list:
         return formatted_results
         
     except requests.exceptions.RequestException as e:
-        log(f"❌ Erreur lors de la recherche web : {e}")
+        log(f" Erreur lors de la recherche web : {e}")
         if hasattr(e, 'response') and e.response is not None:
-            log(f"   Détails de l'erreur : {e.response.text}")
+            log(f" Détails de l'erreur : {e.response.text}")
         return []
     except Exception as e:
-        log(f"❌ Une erreur inattendue s'est produite : {str(e)}")
+        log(f" Une erreur inattendue s'est produite : {str(e)}")
         return []
 
 def call_mistral_api(prompt: str, model: str = "open-mixtral-8x7b") -> str:
@@ -152,7 +151,7 @@ def read_and_summarize_url(url: str, claim: str) -> str:
     """
     Télécharge, lit et envoie le contenu d'une URL à Mistral pour un résumé ciblé.
     """
-    log(f"📄 [WEB] Lecture de : {url}")
+    log(f" [WEB] Lecture de : {url}")
     try:
         headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'}
         response = requests.get(url, headers=headers, timeout=10)
@@ -162,7 +161,7 @@ def read_and_summarize_url(url: str, claim: str) -> str:
             script_or_style.decompose()
         text = soup.get_text(separator=' ', strip=True)
 
-        log(f"  -> 🧠 [IA] Envoi du texte à Mistral pour résumé...")
+        log(f"->  [IA] Envoi du texte à Mistral pour résumé...")
         prompt = f"""Résume le texte suivant en 2-3 phrases. Concentre-toi UNIQUEMENT sur les informations qui confirment ou infirment l'affirmation : '{claim}'. Si le texte n'est pas pertinent, dis-le.
 
 Texte :\n{text[:4000]}..."""
@@ -174,9 +173,9 @@ Texte :\n{text[:4000]}..."""
 
 def judge_claim_with_evidence(claim: str, evidence_summary: str) -> dict:
     """
-    Demande à Mistral de jouer le rôle de juge final et CORRIGE les réponses en ```json.
+    Demande à Mistral de jouer le rôle de juge final et corrige les réponses en ```json.
     """
-    log("\n⚖️ [IA] Demande du verdict final à Mistral...")
+    log("\n [IA] Demande du verdict final à Mistral...")
 
     prompt = f"""Tu es un fact-checker expert. Évalue la véracité de l'affirmation suivante en te basant uniquement sur la synthèse des preuves fournies. Ton verdict DOIT être l'un des suivants : VRAI, FAUX, INDÉTERMINÉ.
 
@@ -195,7 +194,7 @@ Réponds STRICTEMENT au format JSON suivant, SANS balises markdown, SANS ```json
     response_text = call_mistral_api(prompt)
 
     try:
-        # ✅ Nettoyage automatique des balises markdown ```json
+        # Nettoyage automatique des balises markdown ```json
         cleaned = response_text.strip()
 
         if "```" in cleaned:
@@ -203,7 +202,7 @@ Réponds STRICTEMENT au format JSON suivant, SANS balises markdown, SANS ```json
 
         parsed = json.loads(cleaned)
 
-        # ✅ Sécurité sur la valeur du verdict
+        # Sécurité sur la valeur du verdict
         verdict_clean = parsed.get("verdict", "").upper().strip()
 
         if verdict_clean not in ["VRAI", "FAUX", "TROMPEUR", "INDÉTERMINÉ"]:
@@ -218,8 +217,8 @@ Réponds STRICTEMENT au format JSON suivant, SANS balises markdown, SANS ```json
         }
 
     except Exception as e:
-        log("❌ ERREUR PARSING JSON :", e)
-        log("🔎 TEXTE BRUT DU MODÈLE :", response_text)
+        log(" ERREUR PARSING JSON :", e)
+        log(" TEXTE BRUT DU MODÈLE :", response_text)
 
         return {
             "verdict": "ERREUR DU MODÈLE",
@@ -230,9 +229,9 @@ Réponds STRICTEMENT au format JSON suivant, SANS balises markdown, SANS ```json
 import json
 
 def verify_claim_with_web_search(claim: str):
-    log(f"\n\n🚀 Démarrage de la vérification pour : \"{claim}\"")
+    log(f"\n\n Démarrage de la vérification pour : \"{claim}\"")
 
-    # 1) Prédiction initiale ----------------------------------------
+    # 1) Prédiction initiale 
     initial_prediction = None
     if local_classifier:
         pred = local_classifier(claim)[0]
@@ -240,9 +239,9 @@ def verify_claim_with_web_search(claim: str):
             "label": pred["label"],
             "score": float(pred["score"])
         }
-        log(f"🧐 Avis initial du modèle local : {pred['label']} ({pred['score']:.2%})")
+        log(f" Avis initial du modèle local : {pred['label']} ({pred['score']:.2%})")
 
-    # 2) Recherche web ---------------------------------------------
+    # 2) Recherche web 
     optimized = optimize_query(claim)
     query = optimized["keywords_query"]
     search_results = search_web_for_evidence(query)
@@ -265,11 +264,11 @@ def verify_claim_with_web_search(claim: str):
             "summary": summary
         })
 
-    # 3) Verdict final ---------------------------------------------
+    # 3) Verdict final 
     text_summary = "\n".join([f"{s['title']} : {s['summary']}" for s in evidence_summaries])
     final = judge_claim_with_evidence(claim, text_summary)
 
-    # 4) SORTIE JSON STRUCTURÉE ------------------------------------
+    # 4) SORTIE JSON STRUCTURÉE 
     output = {
         "claim": claim,
         "initial_prediction": initial_prediction,
@@ -284,7 +283,6 @@ def verify_claim_with_web_search(claim: str):
     return json.dumps(output, ensure_ascii=False)
 
 
-# --- EXECUTION ---
 if __name__ == "__main__":
 
     load_dotenv()
