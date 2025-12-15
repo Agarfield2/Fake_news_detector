@@ -37,14 +37,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const verdictClass =
       verdict === "VRAI" ? "verdict-true" :
       verdict === "FAUX" ? "verdict-false" :
-      verdict === "TROMPEUR" ? "verdict-warning" :
+      // verdict === "TROMPEUR" ? "verdict-warning" :
       verdict === "INDÉTERMINÉ" ? "verdict-warning" :
       "verdict-warning";
 
     const verdictIcon =
       verdict === "VRAI" ? "fa-check-circle" :
       verdict === "FAUX" ? "fa-times-circle" :
-      verdict === "TROMPEUR" ? "fa-exclamation-circle" :
+      // verdict === "TROMPEUR" ? "fa-exclamation-circle" :
       "fa-question-circle";
 
 
