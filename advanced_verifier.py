@@ -22,9 +22,6 @@ if sys.stdout.encoding != 'utf-8':
 if sys.stderr.encoding != 'utf-8':
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
 
-# SERPER_API_KEY = "89911644dbb15e44c012173059a6d048c1c20f02"
-# MISTRAL_API_KEY = "KaruWUC7c82TfIzdH3tXzoJj3kFYzggZ"
-
 LOCAL_MODEL_PATH = "./roberta_rumor_model_final"
 try:
     local_classifier = pipeline("text-classification", model=LOCAL_MODEL_PATH)
@@ -290,9 +287,6 @@ if __name__ == "__main__":
     SERPER_API_KEY = os.getenv("SERPER_API_KEY")
     MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY")
 
-    # SERPER_API_KEY = "6560e6960a9769f6b2d6f4b4ebc566f469953f3d"
-    # MISTRAL_API_KEY = "KaruWUC7c82TfIzdH3tXzoJj3kFYzggZ"
-    
     # Only override if command line arguments are provided
     parser = argparse.ArgumentParser(description="Vérificateur d'affirmations avec recherche web.")
     parser.add_argument("--claim", 
